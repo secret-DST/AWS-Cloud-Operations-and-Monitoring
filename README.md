@@ -108,7 +108,7 @@ To simulate an application outage, I intentionally stopped the Apache2 service u
 ```bash
 sudo systemctl stop apache2
 ```
-
+This triggered the SNS message which I had configured earlier, alerting me that the website was no longer available.
 I then checked the service status:
 
 ```bash
@@ -145,6 +145,11 @@ These commands provide information about service status and relevant system and 
 ### 4. Root Cause
 
 The Apache2 service was intentionally stopped to simulate an application-level outage.
+Therefore, I restarted the apache2 server by running the 'sudo systemctl start apache2'. Once I executed this command,
+I ran the status command again, which showed the website was once again accessible.
+
+<img width="1060" height="357" alt="Screenshot 2026-12-05 180748" src="https://github.com/user-attachments/assets/43aa534c-68ed-49a3-bf37-22ffea6cb110" />
+
 
 ### 5. Operational Learning Outcomes
 
